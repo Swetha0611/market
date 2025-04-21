@@ -1,0 +1,27 @@
+
+<h1>Select Products</h1>
+
+<%= form_with url: selected_products_path(format: :json), method: :get, local: true do %>
+  <table border="1" cellpadding="10" cellspacing="0">
+    <thead>
+      <tr>
+        <th>Selected</th>
+        <th>Name</th>
+        <th>Price</th>
+        <th>Category</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% @products.each do |product| %>
+        <tr>
+          <td><%= check_box_tag "product_ids[]", product.id %></td>
+          <td><%= product.name %></td>
+          <td><%= number_to_currency(product.price) %></td>
+          <td><%= product.category.name %></td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+  <%= submit_tag "Show Selected Products" %>
+<% end %>
+

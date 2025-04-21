@@ -1,0 +1,32 @@
+
+<h2>Selected Products</h2>
+
+<% if @selected_products.any? %>
+  <table border="1" cellpadding="10" cellspacing="0">
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Price</th>
+        <th>Category</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% @selected_products.each do |product| %>
+        <tr>
+          <td><%= product.name %></td>
+          <td><%= number_to_currency(product.price) %></td>
+          <td><%= product.category.name %></td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+
+ <br>
+  <h3>Total Price: <%= number_to_currency(@total_price) %></h3>
+
+  <!-- Confirm Order link (GET) -->
+  <%= link_to "Confirm Order", confirm_order_path(product_ids: @selected_products.map(&:id)), class: "btn btn-success" %>
+
+<% else %>
+  <p>No products selected.</p>
+<% end %>

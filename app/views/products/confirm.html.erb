@@ -1,0 +1,33 @@
+<h2> Confirm Your Order</h2>
+
+<% if @selected_products.any? %>
+  <table border="1" cellpadding="10" cellspacing="0">
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Price</th>
+        <th>Category</th>
+        <th>Quantity</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% @selected_products.each do |product| %>
+        <tr>
+          <td><%= product.name %></td>
+          <td><%= number_to_currency(product.price) %></td>
+          <td><%= product.category.name %></td>
+          <td>1</td> <!-- Default quantity -->
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+
+  <p><strong>Total Price:</strong> <%= number_to_currency(@total_price) %></p>
+
+  <h3> Order JSON Format</h3>
+  <pre><%= JSON.pretty_generate(@order_json) %></pre>
+
+  <%= button_to 'Place Order', orders_path, method: :post, params: @order_json, class: "btn btn-primary" %>
+<% else %>
+  <p>No products selected.</p>
+<% end %>

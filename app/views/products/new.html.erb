@@ -1,0 +1,20 @@
+<h2>Add New Product</h2>
+
+<%= form_with url: products_path, method: :post, local: true do |f| %>
+  <div>
+    <%= label_tag :name, "Product Name" %><br>
+    <%= text_field_tag :name %>
+  </div>
+
+  <div>
+    <%= label_tag :price, "Price" %><br>
+    <%= number_field_tag :price, nil, step: 0.01 %>
+  </div>
+
+  <div>
+    <%= label_tag :category_id, "Category ID" %><br>
+    <%= number_field_tag :category_id %>
+  </div>
+
+  <%= submit_tag "Create Product" %>
+<% end %>
